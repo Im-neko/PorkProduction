@@ -466,7 +466,9 @@ html:not(.ny) .mascot-btn svg.mochi{display:none}
   function name(r){var i=r?T.indexOf(r.tier):-1;return i<0?null:J[i]+(i<7?r.division:'')}
   function when(s){return new Date(s).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}
   var d;
-  try{var res=await fetch('data/diana.json',{cache:'no-cache'});if(!res.ok)throw 0;d=await res.json()}
+  // GitHub Pages側が30分おきに更新される最新データ。読めなければ同梱のデータを使う
+  async function load(u){var r=await fetch(u,{cache:'no-cache',signal:AbortSignal.timeout(6000)});if(!r.ok)throw 0;return r.json()}
+  try{d=await load('https://im-neko.github.io/PorkProduction/data/diana.json').catch(function(){return load('data/diana.json')})}
   catch(e){$('asof').textContent='戦績を読み込めませんでした。下のボタンからOP.GGで確認できます。';return}
 
   $('asof').textContent='Marmot#END、'+when(d.fetched_at)+'に取得。';

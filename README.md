@@ -9,6 +9,8 @@
 
 GitHub Actionsが30分おきに `scripts/fetch_stats.py` を実行し、[OP.GG公式MCPサーバー](https://github.com/opgginc/opgg-mcp)から取得した `members.json` 全員の戦績を `data/<id>.json` に保存して公開します。APIキーは不要です。
 
+ページ本体はCloudflare Pages（pages.dev）で公開し、戦績だけはGitHub Pages上の `data/<id>.json` を読み込みます。戦績が変わるたびにCloudflareでデプロイし直す必要はありません。github.ioを開くとpages.devへ転送されます。
+
 OP.GG側のデータが古い場合は、[OP.GGのページ](https://op.gg/lol/summoners/jp/Marmot-END)で更新すると次回の取得で反映されます。
 
 メンバーを増やすときは、`members.json` にRiot IDを追加すると戦績の取得が始まります（ページ側の表示は別途追加が必要です）。
