@@ -70,6 +70,28 @@
  ],
  "matches": [
   {
+   "at": "2027-01-01T01:44:03+09:00",
+   "type": "SOLORANKED",
+   "sec": 2064,
+   "id": 131,
+   "name": "ダイアナ",
+   "kill": 15,
+   "death": 9,
+   "assist": 10,
+   "result": "LOSE"
+  },
+  {
+   "at": "2027-01-01T01:02:23+09:00",
+   "type": "SOLORANKED",
+   "sec": 1633,
+   "id": 131,
+   "name": "ダイアナ",
+   "kill": 5,
+   "death": 5,
+   "assist": 7,
+   "result": "LOSE"
+  },
+  {
    "at": "2026-12-31T23:30:59+09:00",
    "type": "SOLORANKED",
    "sec": 1407,
@@ -266,29 +288,7 @@
    "death": 0,
    "assist": 2,
    "result": "WIN"
-  },
-  {
-   "at": "2026-12-28T00:42:50+09:00",
-   "type": "SOLORANKED",
-   "sec": 1889,
-   "id": 131,
-   "name": "ダイアナ",
-   "kill": 4,
-   "death": 4,
-   "assist": 3,
-   "result": "LOSE"
-  },
-  {
-   "at": "2026-12-27T23:54:18+09:00",
-   "type": "SOLORANKED",
-   "sec": 1953,
-   "id": 131,
-   "name": "ダイアナ",
-   "kill": 9,
-   "death": 2,
-   "assist": 9,
-   "result": "WIN"
   }
  ],
- "fetched_at": "2027-01-01T01:11:15+09:00"
+ "fetched_at": "2027-01-01T07:09:58+09:00"
 }
