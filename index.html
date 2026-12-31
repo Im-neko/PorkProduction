@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>豚プロ｜月夜に叫べ、金の豚。</title>
+<meta name="description" content="豚プロ：ゴールド帯に根を張るダイアナOTP、ぢあなのためのVTuberプロダクション（ネタ）。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#171236; --bg2:#221a4d; --ink:#F2EEFF; --muted:#B9B0E0; --moon:#E9E4FF;
+  --rose:#F0527F; --dia:#9CC4FF; --gold:#F2BE3B; --on-gold:#2A1D00; --line:rgba(233,228,255,.2);
+  --fur:#B07A52; --belly:#F1D3B0; --snout:#F2A0B5; --glass:#2B2260;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark; }
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F3F0FF; --bg2:#E4DDFF; --ink:#1D1745; --muted:#5B5488; --moon:#CFC6FF;
+    --rose:#D93A6C; --dia:#2C5BC7; --line:rgba(29,23,69,.22); --glass:#3A2F7A;
+  }
+}
+:root[data-theme="dark"]{ color-scheme:dark; }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.75;overflow-x:hidden;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+.mark{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.32em;margin-right:.35em;background:var(--gold);-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat}
+.stampmark{display:block;width:clamp(56px,9vw,84px);aspect-ratio:1;margin-bottom:18px;background:var(--rose);-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat}
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:var(--display);font-size:1.35rem;letter-spacing:.04em;text-decoration:none}
+.top a.tw{font-weight:700;font-size:.9rem;text-decoration:none;border:1.5px solid var(--line);padding:8px 16px;border-radius:999px}
+.top a.tw:hover{border-color:var(--gold)}
+
+/* hero */
+.hero{position:relative;padding:28px 0 72px;isolation:isolate}
+.hero .giant{position:absolute;right:-2vw;top:-4vw;font-family:var(--display);font-size:clamp(18rem,52vw,42rem);line-height:.9;color:var(--bg2);z-index:-1;user-select:none;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8.4vw,6.4rem);line-height:1.08;margin:0 0 22px;letter-spacing:.01em}
+.hero h1 .l2{display:block;color:var(--gold)}
+.hero p.lead{font-size:clamp(1rem,2.4vw,1.2rem);max-width:30em;margin:0 0 30px;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;font-weight:900;text-decoration:none;padding:15px 28px;border-radius:999px;font-size:1rem;transition:transform .15s}
+.btn.main{background:var(--gold);color:var(--on-gold)}
+.btn.sub{border:2px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.mascot-btn{all:unset;display:block;cursor:pointer;position:relative;width:100%;max-width:470px;margin-inline:auto;-webkit-tap-highlight-color:transparent}
+.mascot-btn:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:24px}
+.mascot-btn svg{display:block;width:100%;height:auto;overflow:visible}
+.bubble{position:absolute;left:2%;top:4%;background:var(--ink);color:var(--bg);font-family:var(--display);font-size:clamp(1rem,3.4vw,1.5rem);padding:8px 16px;border-radius:18px 18px 18px 4px;transform:rotate(-6deg) scale(0);transform-origin:left bottom;pointer-events:none;white-space:nowrap}
+.bubble.on{animation:pop 1.1s ease-out forwards}
+@keyframes pop{0%{transform:rotate(-6deg) scale(0)}15%{transform:rotate(-6deg) scale(1.12)}25%{transform:rotate(-6deg) scale(1)}80%{transform:rotate(-6deg) scale(1);opacity:1}100%{transform:rotate(-6deg) scale(.9);opacity:0}}
+.hint{text-align:center;font-size:.8rem;color:var(--muted);margin-top:6px}
+.ring{fill:none;stroke:var(--rose);stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.shout .ring{animation:ring 1.1s ease-out 1}
+.shout .ring:nth-child(2){animation-delay:.18s}
+.shout .ring:nth-child(3){animation-delay:.36s}
+@keyframes ring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+.mascot-btn.shake svg{animation:shake .4s}
+@keyframes shake{20%{transform:translate(-5px,2px) rotate(-1deg)}40%{transform:translate(5px,-2px) rotate(1deg)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,-1px)}}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;margin:0 0 12px}
+.sec-sub{color:var(--muted);margin:0 0 44px;max-width:34em}
+
+/* slogans */
+.slogans{list-style:none;margin:0;padding:0}
+.slogans li{padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:clamp(1.35rem,4.6vw,2.7rem);line-height:1.35}
+.slogans li:nth-child(even){text-align:right}
+.slogans li.hot{background:var(--gold);color:var(--on-gold);padding:26px 22px;margin:8px 0;border:0;transform:rotate(-1deg);text-align:left}
+.slogans small{display:block;font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--muted);margin-top:4px}
+.slogans li.hot small{color:var(--on-gold);opacity:.75}
+
+/* profile */
+.prof{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+dl.stats{margin:0}
+dl.stats div{display:grid;grid-template-columns:7.2em 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+dl.stats dt{color:var(--muted);font-weight:700;font-size:.92rem}
+dl.stats dd{margin:0;font-weight:700}
+dl.stats dd em{font-style:normal;color:var(--rose)}
+.champs{display:grid;gap:14px}
+.diana{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--bg2),var(--bg));border:1.5px solid var(--line);border-radius:28px 6px 28px 6px;padding:34px 30px;min-height:230px}
+.diana::before{content:"";position:absolute;right:-60px;top:-50px;width:260px;height:260px;border-radius:50%;background:var(--moon);opacity:.9;-webkit-mask:radial-gradient(circle at 66% 38%,transparent 0 62%,#000 63%);mask:radial-gradient(circle at 66% 38%,transparent 0 62%,#000 63%)}
+.diana .tag{display:inline-block;background:var(--rose);color:#fff;font-weight:900;font-size:.8rem;padding:2px 12px;border-radius:999px}
+.diana h3{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,7vw,3.6rem);margin:12px 0 6px;line-height:1.1}
+.diana p{margin:0;max-width:20em;position:relative}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.subs div{border:1.5px solid var(--line);border-radius:6px 20px 6px 20px;padding:14px 14px 12px}
+.subs b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem}
+.subs span{font-size:.8rem;color:var(--muted);line-height:1.5;display:block}
+.ban{position:relative;border:2px dashed var(--rose);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px;overflow:hidden}
+.ban b{font-family:var(--display);font-weight:400;font-size:1.5rem;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--rose)}
+.ban .stamp{margin-left:auto;font-family:var(--display);color:var(--rose);border:3px solid var(--rose);padding:0 12px;transform:rotate(-8deg);font-size:1.2rem;white-space:nowrap}
+.ban span{font-size:.85rem;color:var(--muted)}
+
+/* resolution + stats */
+.vow blockquote{margin:0 0 26px;font-family:var(--display);font-size:clamp(2.5rem,10.4vw,7rem);line-height:1.12;color:var(--dia)}
+.vow blockquote span{display:inline-block}
+.vow p{margin:0;max-width:34em}
+.vow p strong{font-family:var(--display);font-weight:400;font-size:1.5em;color:var(--gold);padding:0 .1em}
+:root:not([data-theme="dark"]) .vow p strong{color:inherit}
+.st-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.st-grid>*{min-width:0}
+.st-grid h3{font-size:1.05rem;font-weight:900;margin:0 0 6px}
+.now{font-family:var(--display);font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.15;margin:0 0 18px}
+.now small{font-size:.45em;margin-left:.4em}
+.wl{display:flex;gap:3px;height:22px;margin:10px 0 8px}
+.wl i{flex:1;border-radius:3px;background:var(--gold)}
+.wl i.l{background:var(--bg2);border:1.5px solid var(--line)}
+.st-cap{font-size:.9rem;color:var(--muted);margin:0 0 30px}
+.champ{padding:13px 0;border-bottom:1px solid var(--line)}
+.champ .row{display:flex;align-items:baseline;gap:12px}
+.champ b{font-size:1.05rem}
+.champ .wr{margin-left:auto;font-weight:900;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.champ .sub{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.champ .track{height:8px;border-radius:4px;background:var(--bg2);margin:7px 0 5px;overflow:hidden}
+.champ .track i{display:block;height:100%;background:var(--gold)}
+.st-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
+.st-foot span{font-size:.85rem;color:var(--muted)}
+
+.mh{font-size:1.05rem;font-weight:900;margin:44px 0 6px}
+.matches{list-style:none;margin:0;padding:0}
+.matches li{display:grid;grid-template-columns:3em 1fr auto;gap:4px 14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.matches .res{font-family:var(--display);color:var(--muted)}
+.matches .win .res{color:var(--gold)}
+:root:not([data-theme="dark"]) .matches .win .res{color:inherit}
+.matches b{font-size:1.05rem}
+.matches .k{font-weight:900;font-variant-numeric:tabular-nums}
+.matches small{grid-column:2/-1;color:var(--muted);font-size:.85rem}
+
+/* ladder */
+.ladder{display:flex;align-items:flex-end;gap:6px;height:350px}
+.step.goal .bar{border:2px dashed var(--dia);border-bottom:0;color:var(--dia);font-weight:900}
+.step.goal .pin{background:var(--dia);color:var(--bg)}
+.step.goal .pin::after{border-top-color:var(--dia)}
+.step{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.step .bar{width:100%;border-radius:8px 8px 0 0;background:var(--bg2);border:1.5px solid var(--line);border-bottom:0;display:flex;align-items:flex-end;justify-content:center;padding:12px 0;color:var(--muted);font-weight:700;font-size:.82rem}
+.step .bar span{writing-mode:vertical-rl;letter-spacing:.12em}
+.step.gold .bar{background:var(--gold);color:var(--on-gold);border-color:var(--gold);font-weight:900;font-size:.95rem}
+.pin{background:var(--ink);color:var(--bg);font-weight:900;font-size:.8rem;line-height:1.35;padding:7px 10px;border-radius:10px;margin-bottom:12px;position:relative;text-align:center;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.ladder-note{margin:22px 0 0;color:var(--muted);font-size:.92rem}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.ach div{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.ach .ic{width:54px;height:54px;border-radius:14px;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font-family:var(--display);font-size:1.4rem}
+.ach b{display:block;font-size:1.05rem}
+.ach span{font-size:.88rem;color:var(--muted);line-height:1.5;display:block}
+
+/* join */
+.join{text-align:left;position:relative;overflow:hidden}
+.join h2{font-size:clamp(2.2rem,7vw,4.6rem)}
+.join p{max-width:34em;margin:0 0 30px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:.78rem;color:var(--muted);line-height:1.7}
+
+
+.mascot-btn{max-width:440px;aspect-ratio:450/555;overflow:hidden}
+.mascot-btn .moon{position:absolute;left:-4%;top:-2%;width:96%;aspect-ratio:1;border-radius:50%;background:var(--moon);opacity:.9;-webkit-mask:radial-gradient(circle at 70% 36%,transparent 0 60%,#000 61%);mask:radial-gradient(circle at 70% 36%,transparent 0 60%,#000 61%)}
+.mascot-btn img.marmot{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}
+.rings{position:absolute;left:53%;top:53%;width:0;height:0}
+.rings .ring{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:5px solid var(--rose);background:none;opacity:0;transform-box:view-box}
+.shout .rings .ring{animation:ringc 1.1s ease-out 1}
+.shout .rings .ring:nth-child(2){animation-delay:.18s}
+.shout .rings .ring:nth-child(3){animation-delay:.36s}
+@keyframes ringc{0%{transform:scale(.4);opacity:.95}100%{transform:scale(3.4);opacity:0}}
+.mascot-btn.shake img.marmot{animation:shake .4s}
+.mascot-btn .bubble{left:4%;top:8%;z-index:2}
+.chars{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.chars figure{margin:0}
+.avatar-ring{position:relative;width:min(100%,360px);margin-inline:auto}
+.avatar-ring img{display:block;width:100%;height:auto;border-radius:50%;border:4px solid var(--gold)}
+.chars p{margin:0 0 16px;max-width:30em}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.frames figure{margin:0}
+.frames img{display:block;width:100%;height:auto;border:1.5px solid var(--line);border-radius:6px 22px 6px 22px}
+.frames figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+@media (max-width:820px){.chars{grid-template-columns:1fr;gap:28px}.frames{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .hero-grid,.prof,.st-grid{grid-template-columns:1fr}
+  .prof{gap:36px}
+  .ach{grid-template-columns:1fr}
+  .slogans li:nth-child(even){text-align:left}
+  .subs{grid-template-columns:1fr}
+  .subs div{display:flex;align-items:baseline;gap:12px}
+  .ban{flex-wrap:wrap}
+  .ban .stamp{margin-left:0}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* お正月仕様: html.ny は日本時間 2027-01-03 まで付く */
+.ny-only{display:none}
+.ny .ny-off{display:none}
+.ny .ny-only{display:revert}
+.ny .topband,.ny .hero,.ny .vow{--bg:#8C1220;--bg2:#A32130;--ink:#FFF6EA;--muted:#F6CBBE;--rose:#FFF6EA;--gold:#F7C948;--dia:#F7C948;--line:rgba(255,246,234,.32);background:var(--bg);color:var(--ink)}
+.ny .hero{overflow:hidden}
+.ny .vow{border-top:0}
+.ny .mascot-btn .moon{left:6%;top:3%;width:88%;background:#F04A32;opacity:1;-webkit-mask:none;mask:none;box-shadow:0 0 0 14px rgba(247,201,72,.28),0 0 0 34px rgba(247,201,72,.13)}
+.ny .mascot-btn{overflow:visible}
+.greet{font-family:var(--display);font-size:clamp(1.15rem,4.6vw,1.7rem);line-height:1.5;margin:0 0 16px}
+html:not(.ny) .mascot-btn svg.mochi{display:none}
+.mascot-btn svg.mochi{position:absolute;left:29%;bottom:1%;width:42%;z-index:1}
+.mizuhiki{height:20px;background:linear-gradient(#fff 0 4px,#D9263A 4px 8px,#F7C948 8px 12px,#D9263A 12px 16px,#fff 16px)}
+</style>
+<script>
+(function(){
+  var n=Date.now();
+  if(n>=Date.parse('2027-01-01T00:00:00+09:00')&&n<Date.parse('2027-01-04T00:00:00+09:00'))document.documentElement.classList.add('ny');
+})();
+</script>
+</head>
+<body>
+<div class="topband"><div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true"></span>豚プロ</a>
+    <a class="tw" href="https://twitch.tv/diana_to_unagi" target="_blank" rel="noopener">配信を見る</a>
+  </header>
+</div></div>
+
+<main id="top">
+<div class="hero">
+  <div class="giant" aria-hidden="true"><span class="ny-off">豚</span><span class="ny-only">賀</span></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="stampmark" role="img" aria-label="ぢ（ぢあなのチャンネルアイコン）"></span>
+      <p class="greet ny-only">あけましておめでとうございます。</p>
+      <h1><span class="ny-off">月夜に叫べ、</span><span class="ny-only">初日に叫べ、</span><span class="l2">金の豚。</span></h1>
+      <p class="lead">ダイアナを握って、ゴールド帯に帰還。叫び、吠え、プラチナの景色を一度見たうえで、それでも帰ってきた。LoL配信界で最も圧のあるストリーマー、ぢあなのためのプロダクション、それが豚プロです。</p>
+      <div class="btns">
+        <a class="btn main" href="https://twitch.tv/diana_to_unagi" target="_blank" rel="noopener">Twitchで入隊する</a>
+        <a class="btn sub" href="#profile">プロフィールを見る</a>
+      </div>
+    </div>
+    <div>
+      <button class="mascot-btn shout" id="mascot" type="button" aria-label="マーモットをタップすると叫びます">
+        <span class="moon" aria-hidden="true"></span>
+        <span class="bubble" id="bubble" aria-live="polite"></span>
+        <span class="rings" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i></span>
+        <img class="marmot" alt="ヘルメットをかぶった配信アバターのマーモット" src="assets/marmot.webp">
+        <svg class="mochi ny-only" viewBox="0 0 200 170" aria-hidden="true">
+          <path d="M22 128h156l-12 40H34z" fill="#E2B277" stroke="#5A3214" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M14 116h172v14H14z" fill="#F0C890" stroke="#5A3214" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M62 116h76l-38 40z" fill="#fff" stroke="#D9263A" stroke-width="5" stroke-linejoin="round"/>
+          <ellipse cx="100" cy="94" rx="72" ry="26" fill="#FFFDF6" stroke="#5A3214" stroke-width="4"/>
+          <ellipse cx="100" cy="62" rx="50" ry="21" fill="#FFFDF6" stroke="#5A3214" stroke-width="4"/>
+          <path d="M100 18q-14-20-34-12 10 18 34 12z" fill="#3E9A4B" stroke="#5A3214" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="100" cy="32" r="19" fill="#F78F1E" stroke="#5A3214" stroke-width="4"/>
+        </svg>
+      </button>
+      <div class="hint">▲ タップすると叫びます</div>
+    </div>
+  </div>
+</div>
+
+<div class="mizuhiki ny-only" aria-hidden="true"></div>
+<section class="vow" id="vow">
+  <div class="wrap">
+    <h2>2027年、ぢあなの抱負。</h2>
+    <blockquote><span>ダイヤモンド</span><span>まで</span><span>いく</span></blockquote>
+    <p>本人が言いました。<span id="togo">ダイヤ4まであと<strong>962</strong>LP。</span>寄り道はしても、行き先は変えません。</p>
+  </div>
+</section>
+
+<!-- stats:start 数字は data/diana.json から描画 -->
+<section id="stats">
+  <div class="wrap">
+    <h2>いまの戦績。</h2>
+    <p class="sec-sub" id="asof">Marmot#ENDの戦績を読み込んでいます。</p>
+    <div class="st-grid">
+      <div>
+        <h3>ソロランク</h3>
+        <p class="now" id="now">ー</p>
+        <h3 id="r20">直近の試合</h3>
+        <div class="wl" id="wl" role="img"></div>
+        <p class="st-cap" id="r20cap"></p>
+        <dl class="stats">
+          <div><dt>シーズン</dt><dd id="season">ー</dd></div>
+          <div><dt>最高到達</dt><dd id="peak">ー</dd></div>
+          <div><dt>直近KDA</dt><dd id="kda">ー</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>チャンピオン別の勝率</h3>
+        <div id="champs"></div>
+      </div>
+    </div>
+    <h3 class="mh">最近の5試合</h3>
+    <ul class="matches" id="matches"></ul>
+    <div class="st-foot">
+      <a class="btn main" href="https://op.gg/lol/summoners/jp/Marmot-END" target="_blank" rel="noopener">OP.GGで詳しく見る</a>
+      <span>戦績はOP.GGから30分おきに取得しています。</span>
+    </div>
+  </div>
+</section>
+<!-- stats:end -->
+
+<section id="slogans">
+  <div class="wrap">
+    <h2>豚プロ、七つの誓い。</h2>
+    <p class="sec-sub">叫びと、ランクと、愛称の話。</p>
+    <ul class="slogans">
+      <li class="hot">ゴールドは住所。ダイヤは、引っ越し先。<small>ゴールドハードスタック、今年こそ退去予定。</small></li>
+      <li>月夜に叫べ、金の豚。</li>
+      <li>見た目はマーモット、中身は月の刃。</li>
+      <li>貫禄だけはプラチナ級。</li>
+      <li>怒りの重量、マウス一個ぶん。</li>
+      <li>マルザハールは、絶対に許さない。</li>
+      <li>iloveshenから流れ着いた者たちの、終着駅。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <h2>ぢあな、基本ステータス。</h2>
+    <p class="sec-sub">LoL配信がメイン。ダイアナを極めた男の、いまの全記録。</p>
+    <div class="prof">
+      <dl class="stats">
+        <div><dt>通称</dt><dd>豚 ／ マーモット ／ マモ</dd></div>
+        <div><dt>メイン配信</dt><dd>League of Legends</dd></div>
+        <div><dt>得意ロール</dt><dd>ダイアナ（OTP）</dd></div>
+        <div><dt>ランク</dt><dd><span id="prank">ゴールド</span> <em>（目標はダイヤ）</em></dd></div>
+        <div><dt>体格</dt><dd>貫禄あり。マーモット似。</dd></div>
+        <div><dt>特技</dt><dd>叫ぶ</dd></div>
+        <div><dt>前科</dt><dd>マウスを投げたことがある</dd></div>
+        <div><dt>天敵</dt><dd>マルザハール</dd></div>
+        <div><dt>リスナー</dt><dd>iloveshen配信の民が中心</dd></div>
+      </dl>
+      <div class="champs">
+        <div class="diana">
+          <span class="tag">OTP</span>
+          <h3>ダイアナ</h3>
+          <p>月の刃。ただし、振り下ろす先はだいたいゴールド帯。</p>
+        </div>
+        <div class="subs">
+          <div><b>オーロラ</b><span>たまに浮気</span></div>
+          <div><b>ガリオ</b><span>気が向いたら</span></div>
+          <div><b>ビクター</b><span>たまに浮気</span></div>
+        </div>
+        <div class="ban">
+          <b>マルザハール</b>
+          <span>見かけたら即BAN。理由は聞くな。</span>
+          <div class="stamp">永久BAN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chars">
+  <div class="wrap">
+    <h2>豚の、ふたつのすがた。</h2>
+    <p class="sec-sub">配信ではヘルメットのマーモット、Xでは帽子の上にマーモットを乗せた姿。どっちにもマーモットがいる。</p>
+    <div class="chars">
+      <figure class="avatar-ring"><img alt="Xのアイコン。帽子とメガネの女の子の頭の上に、叫ぶマーモットが乗っている" src="assets/avatar.webp"></figure>
+      <div>
+        <p>配信の主役は、ヘルメットに「88」を乗せたマーモット。ご安全に、と目を細めながら、ゴールド帯の戦場を見守ります。</p>
+        <p>Xのアイコンでは、帽子の上のマーモットが大きな口を開けて叫び中。叫ぶのは、どの姿でも変わりません。</p>
+      </div>
+    </div>
+    <div class="frames">
+      <figure><img alt="配信画面。チャンピオン選択でダイアナ、オーロラ、ガリオ、ビクターが並び、右下にマーモットがいる" src="assets/champ-select.webp"><figcaption>ダイアナ、オーロラ、ガリオ、ビクター。お気に入りがずらり。</figcaption></figure>
+      <figure><img alt="配信画面。ロール選択でサポートを希望し、右下でマーモットが片目を閉じている" src="assets/role-select.webp"><figcaption>今日もマーモットが見守っている。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="rank">
+  <div class="wrap">
+    <h2>定位置から、ダイヤまで。</h2>
+    <p class="sec-sub">ゴールドは居心地がいい。でも今年は、いちばん右の段に用がある。</p>
+    <div class="ladder" id="ladder" role="img" aria-label="ランクの階段。アイアンからダイヤまで並び、ゴールドに『ぢあな 現在地』、ダイヤに『今年の目標』の吹き出しが付いている">
+      <div class="step" style="--h:90px"><div class="bar" style="height:90px"><span>アイアン</span></div></div>
+      <div class="step"><div class="bar" style="height:120px"><span>ブロンズ</span></div></div>
+      <div class="step"><div class="bar" style="height:150px"><span>シルバー</span></div></div>
+      <div class="step gold" id="here"><div class="pin">ぢあな<br>現在地</div><div class="bar" style="height:180px"><span>ゴールド</span></div></div>
+      <div class="step"><div class="bar" style="height:210px"><span>プラチナ</span></div></div>
+      <div class="step"><div class="bar" style="height:240px"><span>エメラルド</span></div></div>
+      <div class="step goal"><div class="pin">今年の<br>目標</div><div class="bar" style="height:270px"><span>ダイヤ</span></div></div>
+    </div>
+    <p class="ladder-note">プラチナは去年、下見済み。住民票を動かすなら今年。</p>
+  </div>
+</section>
+
+<section id="ach">
+  <div class="wrap">
+    <h2>解除済みの実績。</h2>
+    <p class="sec-sub">豚プロのメンバーが、配信でコツコツ積み上げたもの。</p>
+    <div class="ach">
+      <div><div class="ic">G</div><p style="margin:0"><b>ゴールド永住権、更新</b><span>プラチナ旅行を終えて、この帯域に戻ってきた。</span></p></div>
+      <div><div class="ic">叫</div><p style="margin:0"><b>近隣の迷惑</b><span>配信中の叫び声で、画面が震える。</span></p></div>
+      <div><div class="ic">投</div><p style="margin:0"><b>マウス投擲</b><span>怒りが物理に変わった記念すべき一投。</span></p></div>
+      <div><div class="ic">月</div><p style="margin:0"><b>ダイアナ一筋</b><span>ときどき浮気はするが、最後は月に帰る。</span></p></div>
+      <div><div class="ic">禁</div><p style="margin:0"><b>マルザハール絶対許さない</b><span>この名前を出すと、空気が変わる。</span></p></div>
+      <div><div class="ic">愛</div><p style="margin:0"><b>愛称コレクター</b><span>豚、マーモット、マモ。呼び名はどれも正解。</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <h2>叫びたい夜に、<br>豚の元へ。</h2>
+    <p>iloveshenの配信から流れてきた人も、たまたま通りかかった人も歓迎です。ゴールド帯の熱量を、リアルタイムで浴びに来てください。</p>
+    <div class="btns">
+      <a class="btn main" href="https://twitch.tv/diana_to_unagi" target="_blank" rel="noopener">ぢあなの配信へ</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    豚プロはファン発のネタページです。実在の団体・企業とは関係ありません。<br>
+    キャラクター画像と配信画面は、配信およびSNSのスクリーンショットを使用しています。<br>
+    League of Legends および関連するキャラクター名は Riot Games, Inc. の商標または登録商標です。
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('mascot');
+  var bubble=document.getElementById('bubble');
+  var shouts=['ブヒィィィィ！！','うおああああ！','マルザハールゥゥ！','マウス投げるぞ！？','ダイアナ強いだろ！','ダイヤいくぞおおお！','マモじゃねえ！！'];
+  if(document.documentElement.classList.contains('ny'))shouts=['あけおめぇぇぇ！！','お年玉くれぇぇ！','餅うめぇぇぇ！'].concat(shouts);
+  var i=0;
+  function shout(){
+    btn.classList.remove('shout','shake');
+    bubble.classList.remove('on');
+    void btn.offsetWidth;
+    bubble.textContent=shouts[i%shouts.length];
+    i+=1;
+    btn.classList.add('shout','shake');
+    bubble.classList.add('on');
+  }
+  btn.addEventListener('click',shout);
+})();
+</script>
+<script>
+(async function(){
+  var T=['IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND','MASTER','GRANDMASTER','CHALLENGER'];
+  var J=['アイアン','ブロンズ','シルバー','ゴールド','プラチナ','エメラルド','ダイヤ','マスター','グランドマスター','チャレンジャー'];
+  var Q={SOLORANKED:'ソロランク',FLEXRANKED:'フレックス',NORMAL:'ノーマル',ARAM:'ARAM',RANKED5S:'ランク5人'};
+  var $=function(i){return document.getElementById(i)};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function pct(w,n){return Math.round(w/n*100)}
+  function kda(k,d,a){return ((k+a)/Math.max(d,1)).toFixed(2)}
+  function name(r){var i=r?T.indexOf(r.tier):-1;return i<0?null:J[i]+(i<7?r.division:'')}
+  function when(s){return new Date(s).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}
+  var d;
+  try{var res=await fetch('data/diana.json',{cache:'no-cache'});if(!res.ok)throw 0;d=await res.json()}
+  catch(e){$('asof').textContent='戦績を読み込めませんでした。下のボタンからOP.GGで確認できます。';return}
+
+  $('asof').textContent='Marmot#END、'+when(d.fetched_at)+'に取得。';
+  var s=d.solo,i=T.indexOf(s.tier),nm=name(s);
+  $('now').textContent=nm||'ランク査定中';
+  if(nm){
+    $('now').append(el('small','',s.lp+' LP'));
+    $('prank').textContent=J[i];
+    var left=2400-(i*400+(4-s.division)*100+s.lp),g=$('togo');
+    if(i>=6)g.textContent='そして、本当にたどり着きました。';
+    else{g.textContent='いま'+nm+'、ダイヤ4まであと';g.append(el('strong','',left),'LP。')}
+  }else{$('prank').textContent='査定中';$('togo').textContent='新シーズンのランクはまだ査定中です。'}
+
+  var steps=$('ladder').children,here=$('here');
+  if(i!==3){
+    var pin=here.querySelector('.pin');here.classList.remove('gold');pin.remove();
+    if(i>=0){
+      var st=steps[Math.min(i,6)],o=st.querySelector('.pin');if(o)o.remove();
+      st.classList.remove('goal');st.classList.add('gold');
+      if(i>=6)pin.replaceChildren('目標',el('br'),'達成！');
+      st.prepend(pin);
+    }
+    $('ladder').setAttribute('aria-label','ランクの階段。現在地は'+(nm||'査定中')+'、今年の目標はダイヤ');
+  }
+
+  var n=s.win+s.lose;
+  $('season').textContent=n?s.win+'勝 '+s.lose+'敗（勝率'+pct(s.win,n)+'%）':'まだ試合なし';
+  $('peak').textContent=name(d.peak)||'ー';
+
+  var m=d.matches,w=m.filter(function(x){return x.result==='WIN'}).length,l=m.filter(function(x){return x.result==='LOSE'}).length;
+  if(w+l){
+    $('r20').textContent='直近'+(w+l)+'戦は'+w+'勝'+l+'敗';
+    $('wl').setAttribute('aria-label','直近'+(w+l)+'戦、'+w+'勝'+l+'敗');
+    m.slice().reverse().forEach(function(x){if(x.result==='WIN'||x.result==='LOSE')$('wl').append(el('i',x.result==='WIN'?'':'l'))});
+    var di=m.filter(function(x){return x.id===131}),dw=di.filter(function(x){return x.result==='WIN'}).length,dl=di.filter(function(x){return x.result==='LOSE'}).length;
+    $('r20cap').textContent='右端が最新。ノーマル戦も含みます。'+(dw+dl?'ダイアナに限れば'+dw+'勝'+dl+'敗。':'');
+    var t=m.reduce(function(a,x){return [a[0]+x.kill,a[1]+x.death,a[2]+x.assist]},[0,0,0]);
+    $('kda').textContent=kda(t[0],t[1],t[2]);
+  }
+  var dia=d.champions.find(function(c){return c.id===131});
+  d.champions.forEach(function(c,k){
+    var p=pct(c.win,c.play),e=el('div','champ'),row=el('div','row'),tr=el('div','track'),b=el('i');
+    row.append(el('b','',c.name),el('span','sub',c.play+'戦 KDA '+kda(c.kill,c.death,c.assist)),el('span','wr',p+'%'));
+    b.style.width=p+'%';tr.append(b);e.append(row,tr);
+    var note=c.id===131?(k===0?'さすがの一筋。':'本命です。一応。'):c.play<10?'':dia&&p>pct(dia.win,dia.play)?'勝率だけなら本命より上。':p<40?'浮気は、高くつく。':k===1?'じつは二番目に使っている。':p<50&&p>=47?'あと一歩で五割。':'';
+    if(note)e.append(el('span','sub',note));
+    $('champs').append(e);
+  });
+  m.slice(0,5).forEach(function(x){
+    var win=x.result==='WIN',li=el('li',win?'win':'');
+    li.append(el('span','res',win?'勝ち':x.result==='LOSE'?'負け':'無効'),el('b','',x.name),el('span','k',x.kill+' / '+x.death+' / '+x.assist),
+      el('small','',(Q[x.type]||x.type)+'、'+Math.round(x.sec/60)+'分、'+when(x.at)));
+    $('matches').append(li);
+  });
+})();
+</script>
+</body>
+</html>
