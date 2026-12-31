@@ -2,7 +2,7 @@
 
 ダイアナOTPの配信者「ぢあな」のファンページ（ネタ）です。
 
-- ページ: https://im-neko.github.io/PorkProduction/
+- ページ: https://porkproduction.pages.dev/
 - 配信: https://twitch.tv/diana_to_unagi
 
 ## 戦績の自動更新
