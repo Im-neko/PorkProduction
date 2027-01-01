@@ -1,5 +1,5 @@
 {
- "opgg_updated_at": "2027-01-01T04:19:01+09:00",
+ "opgg_updated_at": "2027-01-02T00:24:18+09:00",
  "solo": {
   "tier": "GOLD",
   "division": 2,
@@ -69,6 +69,50 @@
   }
  ],
  "matches": [
+  {
+   "at": "2027-01-01T22:54:13+09:00",
+   "type": "NORMAL",
+   "sec": 2300,
+   "id": 58,
+   "name": "レネクトン",
+   "kill": 6,
+   "death": 4,
+   "assist": 13,
+   "result": "WIN"
+  },
+  {
+   "at": "2027-01-01T21:54:55+09:00",
+   "type": "NORMAL",
+   "sec": 1897,
+   "id": 516,
+   "name": "オーン",
+   "kill": 1,
+   "death": 7,
+   "assist": 8,
+   "result": "WIN"
+  },
+  {
+   "at": "2027-01-01T21:19:24+09:00",
+   "type": "NORMAL",
+   "sec": 925,
+   "id": 516,
+   "name": "オーン",
+   "kill": 1,
+   "death": 2,
+   "assist": 1,
+   "result": "WIN"
+  },
+  {
+   "at": "2027-01-01T21:00:03+09:00",
+   "type": "NORMAL",
+   "sec": 2226,
+   "id": 98,
+   "name": "シェン",
+   "kill": 8,
+   "death": 6,
+   "assist": 17,
+   "result": "LOSE"
+  },
   {
    "at": "2027-01-01T01:44:03+09:00",
    "type": "SOLORANKED",
@@ -244,51 +288,7 @@
    "death": 4,
    "assist": 5,
    "result": "LOSE"
-  },
-  {
-   "at": "2026-12-28T15:45:12+09:00",
-   "type": "SOLORANKED",
-   "sec": 1763,
-   "id": 516,
-   "name": "オーン",
-   "kill": 1,
-   "death": 10,
-   "assist": 9,
-   "result": "LOSE"
-  },
-  {
-   "at": "2026-12-28T15:10:14+09:00",
-   "type": "SOLORANKED",
-   "sec": 1528,
-   "id": 516,
-   "name": "オーン",
-   "kill": 0,
-   "death": 4,
-   "assist": 5,
-   "result": "LOSE"
-  },
-  {
-   "at": "2026-12-28T14:22:13+09:00",
-   "type": "SOLORANKED",
-   "sec": 1486,
-   "id": 516,
-   "name": "オーン",
-   "kill": 1,
-   "death": 2,
-   "assist": 8,
-   "result": "WIN"
-  },
-  {
-   "at": "2026-12-28T13:49:47+09:00",
-   "type": "SOLORANKED",
-   "sec": 989,
-   "id": 131,
-   "name": "ダイアナ",
-   "kill": 4,
-   "death": 0,
-   "assist": 2,
-   "result": "WIN"
   }
  ],
- "fetched_at": "2027-01-01T11:41:52+09:00"
+ "fetched_at": "2027-01-02T03:29:11+09:00"
 }
