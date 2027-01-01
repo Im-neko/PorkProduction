@@ -1,11 +1,11 @@
 {
- "opgg_updated_at": "2026-12-31T00:20:47+09:00",
+ "opgg_updated_at": "2027-01-01T04:19:01+09:00",
  "solo": {
   "tier": "GOLD",
   "division": 2,
-  "lp": 38,
-  "win": 441,
-  "lose": 446
+  "lp": 7,
+  "win": 443,
+  "lose": 450
  },
  "peak": {
   "tier": "PLATINUM",
@@ -16,11 +16,11 @@
   {
    "id": 131,
    "name": "ダイアナ",
-   "play": 580,
-   "win": 300,
-   "kill": 4065,
-   "death": 3186,
-   "assist": 3238
+   "play": 585,
+   "win": 301,
+   "kill": 4097,
+   "death": 3218,
+   "assist": 3270
   },
   {
    "id": 80,
@@ -290,5 +290,5 @@
    "result": "WIN"
   }
  ],
- "fetched_at": "2027-01-01T07:09:58+09:00"
+ "fetched_at": "2027-01-01T11:41:52+09:00"
 }
