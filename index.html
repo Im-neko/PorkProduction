@@ -307,7 +307,7 @@ html:not(.ny) .mascot-btn svg.mochi{display:none}
     <ul class="matches" id="matches"></ul>
     <div class="st-foot">
       <a class="btn main" href="https://op.gg/lol/summoners/jp/Marmot-END" target="_blank" rel="noopener">OP.GGで詳しく見る</a>
-      <span>戦績はOP.GGから30分おきに取得しています。</span>
+      <span id="opgg-at">OP.GGで「更新」を押すと、15分ほどでここにも反映されます。</span>
     </div>
   </div>
 </section>
@@ -466,12 +466,13 @@ html:not(.ny) .mascot-btn svg.mochi{display:none}
   function name(r){var i=r?T.indexOf(r.tier):-1;return i<0?null:J[i]+(i<7?r.division:'')}
   function when(s){return new Date(s).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}
   var d;
-  // GitHub Pages側が30分おきに更新される最新データ。読めなければ同梱のデータを使う
+  // Cloudflare Worker（worker/stats.js）が15分おきに更新する最新データ。読めなければGitHub Pages、同梱の順に使う
   async function load(u){var r=await fetch(u,{cache:'no-cache',signal:AbortSignal.timeout(6000)});if(!r.ok)throw 0;return r.json()}
-  try{d=await load('https://im-neko.github.io/PorkProduction/data/diana.json').catch(function(){return load('data/diana.json')})}
+  try{d=await load('https://porkproduction-stats.neko-domains.workers.dev/diana.json').catch(function(){return load('https://im-neko.github.io/PorkProduction/data/diana.json')}).catch(function(){return load('data/diana.json')})}
   catch(e){$('asof').textContent='戦績を読み込めませんでした。下のボタンからOP.GGで確認できます。';return}
 
   $('asof').textContent='Marmot#END、'+when(d.fetched_at)+'に取得。';
+  if(d.opgg_updated_at)$('opgg-at').textContent='OP.GG側の最終更新は'+when(d.opgg_updated_at)+'。OP.GGで「更新」を押すと、15分ほどでここにも反映されます。';
   var s=d.solo,i=T.indexOf(s.tier),nm=name(s);
   $('now').textContent=nm||'ランク査定中';
   if(nm){
